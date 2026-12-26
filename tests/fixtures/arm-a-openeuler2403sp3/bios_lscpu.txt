@@ -6,7 +6,7 @@ On-line CPU(s) list:                  0-383
 Vendor ID:                            HiSilicon
 BIOS Vendor ID:                       HiSilicon
 Model name:                           -
-BIOS Model name:                      Kunpeng 950 7592C Not Specified CPU @ 2.3GHz
+BIOS Model name:                      ARM 机型 A Not Specified CPU @ 2.3GHz
 BIOS CPU family:                      280
 Model:                                0
 Thread(s) per core:                   2

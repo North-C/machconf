@@ -1,4 +1,4 @@
-"""machconf 解析与渲染测试: 离线运行, 基于 fixture (鲲鹏950 真实输出 + x86 合成输出).
+"""machconf 解析与渲染测试: 离线运行, 基于 fixture (ARM 机型 A 真实输出 + x86 合成输出).
 
 运行: cd tools/machconf && python3 -m unittest test_machconf -v
 """
@@ -106,7 +106,7 @@ class SshAskPassTests(unittest.TestCase):
 
 class NumaTests(unittest.TestCase):
     def test_kunpeng_enabled(self):
-        items = parse_module("numa", "kunpeng950-openeuler2403sp3")
+        items = parse_module("numa", "arm-a-openeuler2403sp3")
         self.assertIn("1 (内核自动在 NUMA 节点间迁移内存页)",
                       items["numa_balancing 开关"].value)
 
@@ -124,7 +124,7 @@ class NumaTests(unittest.TestCase):
 
 class OsTests(unittest.TestCase):
     def test_kunpeng_hugepage(self):
-        items = parse_module("os", "kunpeng950-openeuler2403sp3")
+        items = parse_module("os", "arm-a-openeuler2403sp3")
         self.assertIn("158320", items["静态大页 (HugeTLB)"].value)
         self.assertIn("309 GB", items["静态大页 (HugeTLB)"].value)
         self.assertIn("node2/hugepages-2048kB=49152", items["大页 NUMA 分布"].value)
@@ -140,7 +140,7 @@ class OsTests(unittest.TestCase):
 
 class HardwareTests(unittest.TestCase):
     def test_kunpeng_memory_and_disks(self):
-        items = parse_module("hardware", "kunpeng950-openeuler2403sp3")
+        items = parse_module("hardware", "arm-a-openeuler2403sp3")
         self.assertIn("11 × 64 GB = 704 GB", items["内存容量"].value)
         self.assertEqual(items["内存类型"].value, "DDR5")
         self.assertIn("5200 MT/s", items["内存频率"].value)
@@ -207,9 +207,9 @@ class S920X20Tests(unittest.TestCase):
 
 class BiosTests(unittest.TestCase):
     def test_kunpeng_arm(self):
-        items = parse_module("bios", "kunpeng950-openeuler2403sp3")
+        items = parse_module("bios", "arm-a-openeuler2403sp3")
         self.assertIn("Huawei Corp. 13.22.00.32", items["BIOS 固件"].value)
-        self.assertIn("Kunpeng 950 7592C", items["CPU 型号"].value)
+        self.assertIn("ARM 机型 A", items["CPU 型号"].value)
         self.assertNotIn("Not Specified", items["CPU 型号"].value)
         self.assertIn("384 逻辑 CPU", items["CPU 核心"].value)
         self.assertIn("4 个 NUMA 节点", items["NUMA 节点分布"].value)

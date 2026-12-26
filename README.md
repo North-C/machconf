@@ -532,6 +532,6 @@ cd tools/machconf
 python3 -m unittest discover -v
 ```
 
-fixture 来自鲲鹏 950 / openEuler 24.03 (aarch64) 真实输出与 x86 合成输出;
+fixture 来自 ARM 机型 A / openEuler 24.03 (aarch64) 真实输出与 x86 合成输出;
 `cubesandbox-v071-arm64` 为社区 v0.7.1 arm64 一键部署机器上 cube 模块的真实探测输出
 (docker 镜像列表只保留 CubeSandbox 组件)。
